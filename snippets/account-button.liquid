@@ -1,0 +1,102 @@
+{%- doc -%}
+  Renders an account button.
+
+  @param {string} [tag] - The tag to use
+  @param {string} [popover_id] - The id of the popover to target
+  @param {string} [popover_action] - The id of the popover to target
+  @param {string} [attributes] - Additional attributes to add to the tag
+{%- enddoc -%}
+
+{%- assign tag = tag | default: 'button' -%}
+<{{ tag }}
+  class="account-button header-actions__action"
+  aria-label="{{ 'accessibility.account' | t }}"
+  aria-haspopup="dialog"
+  {%- if popover_id -%}
+    popovertarget="{{ popover_id }}"
+    popovertargetaction="{{ popover_action | default: 'toggle' }}"
+  {%- endif -%}
+  ref="trigger"
+  {{ attributes }}
+>
+  {%- if customer.has_avatar? -%}
+    {{ customer | avatar }}
+  {%- elsif customer.first_name or customer.email -%}
+    {%- liquid
+      assign initial = customer.email | first
+
+      if customer.first_name != blank
+        assign initial = customer.first_name | first
+      endif
+    -%}
+    <span
+      class="account-button__avatar"
+      aria-hidden="true"
+    >
+      {{- initial -}}
+    </span>
+  {%- else -%}
+    <span
+      class="account-button__icon"
+      aria-hidden="true"
+    >
+      {% comment %} {{- 'icon-account.svg' | inline_asset_content -}} {% endcomment %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <g clip-path="url(#clip0_2012_201)">
+          <path d="M12 0.945312C13.5411 0.945312 14.9848 1.23238 16.3301 1.80664C17.6743 2.38046 18.8444 3.16487 19.8398 4.16016C20.8351 5.15565 21.6195 6.32571 22.1934 7.66992C22.7676 9.01525 23.0547 10.4589 23.0547 12C23.0547 13.5411 22.7676 14.9848 22.1934 16.3301C21.6195 17.6743 20.8351 18.8444 19.8398 19.8398C18.8444 20.8351 17.6743 21.6195 16.3301 22.1934C14.9848 22.7676 13.5411 23.0547 12 23.0547C10.4589 23.0547 9.01525 22.7676 7.66992 22.1934C6.32571 21.6195 5.15565 20.8351 4.16016 19.8398C3.16487 18.8444 2.38046 17.6743 1.80664 16.3301C1.23238 14.9848 0.945312 13.5411 0.945312 12C0.945312 10.4589 1.23238 9.01525 1.80664 7.66992C2.38046 6.32571 3.16487 5.15565 4.16016 4.16016C5.15565 3.16487 6.32571 2.38046 7.66992 1.80664C9.01525 1.23238 10.4589 0.945312 12 0.945312ZM12 17.5547C10.7849 17.5547 9.65459 17.7351 8.60938 18.0957C7.58687 18.4486 6.69554 18.9403 5.93359 19.5684C6.71185 20.2281 7.63058 20.7511 8.69238 21.1348C9.7772 21.5268 10.8799 21.7227 12 21.7227C13.1201 21.7227 14.2228 21.5268 15.3076 21.1348C16.3687 20.7514 17.2865 20.2284 18.0645 19.5693C17.2876 18.9559 16.3927 18.4677 15.3779 18.1074C14.3408 17.7392 13.215 17.5547 12 17.5547ZM12 2.27734C9.30523 2.27734 7.01241 3.22392 5.11816 5.11816C3.22392 7.01241 2.27734 9.30523 2.27734 12C2.27734 13.3517 2.52168 14.5925 3.00977 15.7227C3.49172 16.8388 4.12719 17.8071 4.91406 18.6299C5.94513 17.8932 7.03874 17.3098 8.19434 16.8789L8.63867 16.7246C9.68558 16.3898 10.8062 16.2227 12 16.2227C13.3645 16.2227 14.6332 16.4415 15.8057 16.8789L16.2412 17.0498C17.2366 17.4599 18.1845 17.9866 19.085 18.6299C19.872 17.807 20.5082 16.8391 20.9902 15.7227C21.4783 14.5925 21.7227 13.3517 21.7227 12C21.7227 9.30523 20.7761 7.01241 18.8818 5.11816C16.9876 3.22392 14.6948 2.27734 12 2.27734ZM11.999 5.22266C13.043 5.22266 13.9264 5.5821 14.6445 6.2998C15.3624 7.01736 15.7216 7.89966 15.7217 8.94336C15.7217 9.98738 15.3622 10.8708 14.6445 11.5889C13.927 12.3067 13.0447 12.6659 12.001 12.666C10.957 12.666 10.0736 12.3075 9.35547 11.5898C8.6374 10.8722 8.27838 9.98923 8.27832 8.94531C8.27832 7.90129 8.63777 7.01792 9.35547 6.2998C10.073 5.58201 10.9553 5.22274 11.999 5.22266ZM12 6.55469C11.3279 6.55469 10.7629 6.7852 10.3018 7.24609C9.84085 7.70721 9.61038 8.27222 9.61035 8.94434C9.61035 9.61647 9.84086 10.1815 10.3018 10.6426C10.7629 11.1035 11.3278 11.334 12 11.334C12.6722 11.334 13.2371 11.1035 13.6982 10.6426C14.1591 10.1815 14.3896 9.61647 14.3896 8.94434C14.3896 8.27222 14.1592 7.70721 13.6982 7.24609C13.2371 6.7852 12.6721 6.55469 12 6.55469Z" fill="#231F20" stroke="#231F20" stroke-width="0.11"/>
+        </g>
+        <defs>
+          <clipPath id="clip0_2012_201">
+            <rect width="24" height="24" fill="white"/>
+          </clipPath>
+        </defs>
+      </svg>
+    </span>
+  {%- endif -%}
+</{{ tag }}>
+
+{% stylesheet %}
+  .account-button {
+    color: var(--color-foreground);
+    appearance: none;
+    border: none;
+    background: none;
+    height: var(--button-size);
+    width: var(--button-size);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    transition: color var(--animation-speed) var(--animation-easing);
+    anchor-name: --account-button-trigger;
+  }
+
+  .account-button__avatar {
+    --account-button-size: 1.625rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--account-button-size);
+    height: var(--account-button-size);
+    border-radius: var(--style-border-radius-50);
+    background-color: var(--color-primary-button-background);
+    font-size: var(--font-size--sm);
+    font-weight: 500;
+    color: var(--color-primary-button-text);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .account-button__icon {
+    color: currentColor;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* The shop avatar doesn't bubble the click event up to our button, so we need to prevent that or the button doesn't work */
+  .account-button shop-user-avatar {
+    pointer-events: none;
+  }
+{% endstylesheet %}

@@ -1,0 +1,56 @@
+{%- doc -%}
+  Renders the search action button.
+
+  @param {string} [style] - The style of the search action.
+  @param {string} [class] - Additional classes for the search action.
+
+  @example
+  {% render 'search', style: 'default', class: 'custom-class' %}
+{%- enddoc -%}
+
+{% unless style == 'none' %}
+  <search-button class="search-action{% if class != blank %} {{ class | strip }}{% endif %}">
+    <button
+      on:click="#search-modal/showDialog"
+      class="button button-unstyled search-modal__button header-actions__action"
+      aria-label="{{ 'content.search_input_label' | t }}"
+      aria-haspopup="dialog"
+    >
+      <span
+        aria-hidden="true"
+        class="svg-wrapper"
+      >
+        {% comment %} {{ 'icon-search.svg' | inline_asset_content }} {% endcomment %}
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M11.5928 2.01172C16.4137 2.25587 20.2471 6.24247 20.2471 11.124L20.2354 11.5928C20.1216 13.8394 19.1942 15.8707 17.7432 17.4004L21.3623 21.0195L20.3721 22.0098L16.7031 18.3408C15.1606 19.535 13.2258 20.247 11.124 20.2471L10.6543 20.2354C5.98893 19.9989 2.24799 16.2582 2.01172 11.5928L2 11.124C2 6.08515 6.08515 2 11.124 2L11.5928 2.01172ZM11.124 3.40039C6.85835 3.40039 3.40039 6.85835 3.40039 11.124C3.40057 15.3895 6.85846 18.8477 11.124 18.8477C15.3894 18.8475 18.8475 15.3894 18.8477 11.124C18.8477 6.85846 15.3895 3.40057 11.124 3.40039Z" fill="#231F20"/>
+        </svg>
+      </span>
+    </button>
+  </search-button>
+{% endunless %}
+
+{% stylesheet %}
+  .search-action {
+    --search-border-radius: var(--style-border-radius-inputs);
+    --search-border-width: var(--style-border-width-inputs);
+
+    display: flex;
+  }
+
+  .header__column--center .search-action {
+    width: auto;
+    flex-grow: 1;
+  }
+
+  :is(.header__column--left, .header__column--center) .search-action {
+    @media screen and (min-width: 750px) {
+      margin-inline: calc(var(--padding-lg) * -1);
+    }
+  }
+
+  .header__column--right .search-action {
+    @media screen and (min-width: 750px) {
+      margin-inline: calc(var(--gap-md) * -1) calc(var(--gap-xs) * -1);
+    }
+  }
+{% endstylesheet %}
